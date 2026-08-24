@@ -37,4 +37,6 @@ No API keys, OAuth secrets, passwords, or credential tokens are included in the 
 
 The `website/` folder renders the portfolio from JSON data instead of hard-coded project sections. Project metadata lives in `website/content/projects/`, and `website/tools/build-project-index.mjs` generates `website/data/projects.json`.
 
+Live GitHub Pages example: https://trainingjohnathan.github.io/n8n-foundations-beginner-portfolio/
+
 This supports the webinar teaching point: the portfolio can itself become an automation.
