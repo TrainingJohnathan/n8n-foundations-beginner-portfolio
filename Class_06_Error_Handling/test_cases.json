@@ -1,0 +1,24 @@
+[
+  {
+    "case": "Normal Accra lookup",
+    "email": "ama.mensah@example.com",
+    "url": "correct",
+    "expected": "Normal weather path completes."
+  },
+  {
+    "case": "Broken URL",
+    "email": "ama.mensah@example.com",
+    "url": "temporarily break path",
+    "expected": "After retries, item flows to Log Failure. Restore URL before final export."
+  },
+  {
+    "case": "Missing email",
+    "email": "",
+    "url": "correct",
+    "expected": "Stop and Error with 'Application rejected: missing email address.'"
+  },
+  {
+    "case": "Production error workflow",
+    "expected": "After manually attaching Cohort Error Handler and using a production trigger/execution, a workflow-level failure should trigger the handler."
+  }
+]

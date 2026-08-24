@@ -1,0 +1,50 @@
+{
+  "id": "week-02",
+  "week": 2,
+  "title": "Client Intake Form Normalizer",
+  "subtitle": "A form workflow that cleans submitted fields and creates a readable intake summary.",
+  "category": "Triggers and Data",
+  "status": "Complete",
+  "publicReady": true,
+  "skills": ["Form Trigger", "Workflow data", "JSON view", "Field normalization", "Expressions"],
+  "purpose": "Capture submitted intake data, normalize field names, and create a reusable summary for review.",
+  "painPoints": [
+    "Form labels often arrive in a format that is awkward to reuse.",
+    "Reviewers lose time reading raw submission fields.",
+    "Small teams need consistent intake summaries before deciding next steps."
+  ],
+  "useCases": [
+    "Turn client inquiry form submissions into a readable review summary.",
+    "Standardize volunteer, event, or application form data before saving it.",
+    "Prepare clean fields for later routing, spreadsheet logging, or email follow-up."
+  ],
+  "trigger": "n8n Form Trigger",
+  "inputs": ["Name", "Email", "Experience Level", "Automation Goal"],
+  "mainSteps": [
+    "Receive a form submission.",
+    "Normalize form labels into clean field names.",
+    "Create a summary using expressions."
+  ],
+  "logic": "No branching. The project focuses on tracking data from trigger output to final summary.",
+  "externalTools": ["None"],
+  "errorHandling": "Inspect Normalize Input output when a field is missing or renamed.",
+  "output": "A summary field describing the applicant and requested automation goal.",
+  "evidenceSummary": "Screenshots show the form, raw trigger JSON, normalized output, and two different summary runs.",
+  "limitations": "The workflow does not store submissions permanently.",
+  "futureImprovements": "Send normalized intake data to Google Sheets.",
+  "workflowDownloads": [
+    {
+      "label": "Download workflow JSON",
+      "path": "assets/projects/week-02/workflows/Class_02_Triggers_and_Data.json"
+    }
+  ],
+  "screenshots": [
+    {"label": "Full workflow canvas", "path": "assets/projects/week-02/screenshots/01_full_workflow_canvas.png"},
+    {"label": "Form trigger page", "path": "assets/projects/week-02/screenshots/02_form_trigger_page.png"},
+    {"label": "Form trigger JSON output", "path": "assets/projects/week-02/screenshots/03_form_trigger_json_output.png"},
+    {"label": "Normalized fields output", "path": "assets/projects/week-02/screenshots/04_normalized_fields_output.png"},
+    {"label": "Summary output - run 1", "path": "assets/projects/week-02/screenshots/05_intake_summary_output_run_1.png"},
+    {"label": "Summary output - run 2", "path": "assets/projects/week-02/screenshots/06_intake_summary_output_run_2.png"}
+  ],
+  "notes": []
+}

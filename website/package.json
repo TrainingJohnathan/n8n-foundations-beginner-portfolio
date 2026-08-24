@@ -1,0 +1,12 @@
+{
+  "name": "n8n-foundations-beginner-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data-driven n8n beginner portfolio for GitHub Pages, Cloudflare Pages, and Netlify.",
+  "scripts": {
+    "build:data": "node tools/build-project-index.mjs",
+    "build": "node tools/build-project-index.mjs",
+    "check": "node tools/build-project-index.mjs"
+  },
+  "devDependencies": {}
+}

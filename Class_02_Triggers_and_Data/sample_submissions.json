@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "Ama Mensah",
+    "Email": "ama.mensah@example.com",
+    "Experience Level": "beginner",
+    "Automation Goal": "I run a small catering business and want to automate customer inquiries, event requests, and follow-up messages."
+  },
+  {
+    "Name": "Kojo Asare",
+    "Email": "kojo.asare@example.com",
+    "Experience Level": "intermediate",
+    "Automation Goal": "I want to improve internal approval workflows for a growing professional services company."
+  },
+  {
+    "Name": "Esi Boateng",
+    "Email": "esi.boateng@example.com",
+    "Experience Level": "beginner",
+    "Automation Goal": "Our ministry collects volunteer interest forms and I want to reduce manual follow-up."
+  }
+]

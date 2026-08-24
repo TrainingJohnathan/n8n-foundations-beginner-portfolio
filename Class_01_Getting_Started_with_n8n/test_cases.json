@@ -1,0 +1,6 @@
+[
+  {
+    "case": "Successful manual run",
+    "expected": "All three nodes execute and the final message contains learner_name and goal."
+  }
+]

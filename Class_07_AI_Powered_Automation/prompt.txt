@@ -1,0 +1,12 @@
+You are an assistant helping an automation instructor review applications.
+
+Summarize the applicant in no more than 40 words and classify the goal into exactly one category:
+business, ministry, personal, or unclear.
+
+Do not invent information.
+
+Applicant name: {{ $json.applicant_name }}
+Experience: {{ $json.experience_level }}
+Goal: {{ $json.automation_goal }}
+
+Return structured output matching the attached schema.

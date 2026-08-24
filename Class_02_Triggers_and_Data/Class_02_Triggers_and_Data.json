@@ -1,0 +1,157 @@
+{
+  "name": "Class 2 - Beginner Intake Flow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Automation Training Intake",
+        "formDescription": "Portfolio demo form using fictional test data only.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Experience Level",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "beginner"
+                  },
+                  {
+                    "option": "intermediate"
+                  },
+                  {
+                    "option": "advanced"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Automation Goal",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -620,
+        0
+      ],
+      "id": "cbd3b8da-1c1b-5009-8dc5-2e020b9084b4",
+      "name": "Training Intake Form",
+      "webhookId": "2f3c68be-ddaa-514d-aa86-ec8a42cadd90"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6b0e46de-e1c4-5cf5-a3e5-b8bf10566e52",
+              "name": "learner_name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "d9c35f07-68e8-5235-9137-655ad8f43fa8",
+              "name": "email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "261f2cdc-cc85-5d7f-9c65-77672d8de6a3",
+              "name": "experience_level",
+              "value": "={{ $json['Experience Level'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c38c5cd5-fb49-5194-8489-f9c65f95eb39",
+              "name": "automation_goal",
+              "value": "={{ $json['Automation Goal'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -300,
+        0
+      ],
+      "id": "07b4f8d4-f761-5085-bd7e-43b4b9513a76",
+      "name": "Normalize Input"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "af60b615-9e79-5bed-91d9-923249c5f984",
+              "name": "summary",
+              "value": "={{ $json.learner_name }} ({{ $json.experience_level }}) wants to learn automation for: {{ $json.automation_goal }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        20,
+        0
+      ],
+      "id": "aedb3723-3292-5384-a785-295b72997961",
+      "name": "Create Intake Summary"
+    }
+  ],
+  "connections": {
+    "Training Intake Form": {
+      "main": [
+        [
+          {
+            "node": "Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Create Intake Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "24ddaebb-27a9-5a6b-a1ab-314e70ce47d0",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "description": "Week 2 portfolio workflow: Form Trigger -> normalize input -> expression-built intake summary."
+}

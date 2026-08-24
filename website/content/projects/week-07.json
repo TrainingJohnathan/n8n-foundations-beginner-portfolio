@@ -1,0 +1,53 @@
+{
+  "id": "week-07",
+  "week": 7,
+  "title": "AI Intake Summarizer and Classifier",
+  "subtitle": "An AI-assisted intake workflow that returns structured JSON and routes results with deterministic n8n logic.",
+  "category": "AI-Powered Automation",
+  "status": "Complete - second run recommended",
+  "publicReady": true,
+  "skills": ["OpenRouter", "AI prompt", "Structured JSON", "Output parser", "Switch routing", "Fallback"],
+  "purpose": "Use AI to summarize messy goal text while keeping final routing decisions inspectable in n8n.",
+  "painPoints": [
+    "Long free-text submissions take time to interpret.",
+    "AI output can be inconsistent if the workflow does not require structure.",
+    "Teams need human-review fallbacks when a category is unclear."
+  ],
+  "useCases": [
+    "Summarize long intake responses before a human reviews them.",
+    "Classify messages into clear categories for follow-up.",
+    "Use AI for first-pass interpretation while keeping the final workflow route auditable."
+  ],
+  "trigger": "Manual Trigger",
+  "inputs": ["applicant_name", "experience_level", "automation_goal"],
+  "mainSteps": [
+    "Create fictional applicant data.",
+    "Send minimum needed fields to the AI chain.",
+    "Return summary and category as structured JSON.",
+    "Route on output.category with a Switch node."
+  ],
+  "logic": "Allowed categories are business, ministry, personal, and unclear. Unexpected or unclear results go to manual review.",
+  "externalTools": ["OpenRouter model: openrouter/free"],
+  "errorHandling": "The OpenRouter model retries twice with a 5000 ms wait. Structured output constrains expected fields.",
+  "output": "A structured summary/category object plus a deterministic review route.",
+  "evidenceSummary": "Screenshots prove prompt setup, model ID, structured output, Switch configuration, ministry route, personal route, and unclear fallback.",
+  "limitations": "AI wording and classification can vary; a second AI run is recommended to demonstrate this variation.",
+  "futureImprovements": "Add evaluation notes comparing expected categories to actual AI outputs.",
+  "workflowDownloads": [
+    {
+      "label": "Download workflow JSON",
+      "path": "assets/projects/week-07/workflows/Class_07_AI_Powered_Automation.json"
+    }
+  ],
+  "screenshots": [
+    {"label": "Full workflow canvas", "path": "assets/projects/week-07/screenshots/01_full_workflow_canvas.png"},
+    {"label": "Prompt configuration", "path": "assets/projects/week-07/screenshots/02_ai_prompt_configuration_no_key.png"},
+    {"label": "OpenRouter model ID", "path": "assets/projects/week-07/screenshots/03_openrouter_model_id_openrouter_free.png"},
+    {"label": "Structured JSON output", "path": "assets/projects/week-07/screenshots/04_structured_json_output_ministry.png"},
+    {"label": "Switch configuration", "path": "assets/projects/week-07/screenshots/05_switch_configuration_category_routes.png"},
+    {"label": "Ministry route execution", "path": "assets/projects/week-07/screenshots/06_successful_ministry_route_execution.png"},
+    {"label": "Unclear fallback output", "path": "assets/projects/week-07/screenshots/07_unclear_fallback_route_output.png"},
+    {"label": "Personal route execution", "path": "assets/projects/week-07/screenshots/08_successful_personal_route_execution.png"}
+  ],
+  "notes": []
+}

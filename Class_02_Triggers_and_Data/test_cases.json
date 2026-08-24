@@ -1,0 +1,14 @@
+[
+  {
+    "case": "Beginner business goal",
+    "expected": "Summary reflects Ama's input."
+  },
+  {
+    "case": "Intermediate business/process goal",
+    "expected": "Summary reflects Kojo's input and changes without editing the workflow."
+  },
+  {
+    "case": "Ministry goal",
+    "expected": "Summary reflects Esi's input."
+  }
+]

@@ -1,0 +1,275 @@
+{
+  "name": "Class 6 - Resilient Lookup Flow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -900,
+        160
+      ],
+      "id": "c3bb5142-dbd3-5f3a-806a-cbf3d0d95e52",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "10d37aa5-f5ae-5b0c-a4c0-5d88c36d1a1f",
+              "name": "applicant_name",
+              "value": "Ama Mensah",
+              "type": "string"
+            },
+            {
+              "id": "258c9ded-5ed9-5143-ae61-2d9cfcef999e",
+              "name": "email",
+              "value": "ama.mensah@example.com",
+              "type": "string"
+            },
+            {
+              "id": "648ee5c5-2da1-5865-aeaf-da0a9b0edc5b",
+              "name": "city",
+              "value": "Accra",
+              "type": "string"
+            },
+            {
+              "id": "14d9dd70-510f-5cd7-93a8-6139aea718cf",
+              "name": "latitude",
+              "value": 5.56,
+              "type": "number"
+            },
+            {
+              "id": "e21f73f1-11b5-5b36-8e9e-437ac0de765a",
+              "name": "longitude",
+              "value": -0.2,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -650,
+        160
+      ],
+      "id": "2eb6cc3c-2b4a-58b6-9a9c-2d5078898b27",
+      "name": "Applicant & City Data"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9fe666b3-2c06-54df-9926-8bb3588aabed",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -380,
+        160
+      ],
+      "id": "a2727c3e-0cb4-502c-a618-60fe0f20653a",
+      "name": "Has Email? (Missing = True)"
+    },
+    {
+      "parameters": {
+        "message": "Application rejected: missing email address.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        -100,
+        360
+      ],
+      "id": "6415e71f-ffda-58ff-9b17-920d4f0bff7e",
+      "name": "Stop: Missing Email"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "latitude",
+              "value": "={{ $json.latitude }}"
+            },
+            {
+              "name": "longitude",
+              "value": "={{ $json.longitude }}"
+            },
+            {
+              "name": "current_weather",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -80,
+        80
+      ],
+      "id": "21987a05-6b97-5522-b0b1-1ad3e1d87797",
+      "name": "Get Weather (Resilient)",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bd92df63-33db-5655-9d38-7208cf7c741f",
+              "name": "temperature_c",
+              "value": "={{ $json.current_weather.temperature }}",
+              "type": "number"
+            },
+            {
+              "id": "79823e95-ae4b-553a-98d5-0166366f1e45",
+              "name": "summary",
+              "value": "={{ $('Applicant & City Data').item.json.applicant_name }} is in {{ $('Applicant & City Data').item.json.city }}, where it is {{ $json.current_weather.temperature }} degrees.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        -20
+      ],
+      "id": "bc4ca990-30af-5837-bbb3-24ab223197ac",
+      "name": "Prepare Result"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a80cb08-9fb5-50b4-9086-b056f6ff0c12",
+              "name": "status",
+              "value": "lookup_failed",
+              "type": "string"
+            },
+            {
+              "id": "e1f818be-e594-5c81-be7e-d8091121a223",
+              "name": "error_note",
+              "value": "={{ $json.error.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        180
+      ],
+      "id": "b85fd5c1-a2c7-5ea8-b8e7-426063dd78e3",
+      "name": "Log Failure"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Applicant & City Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Applicant & City Data": {
+      "main": [
+        [
+          {
+            "node": "Has Email? (Missing = True)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Email? (Missing = True)": {
+      "main": [
+        [
+          {
+            "node": "Stop: Missing Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Weather (Resilient)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weather (Resilient)": {
+      "main": [
+        [
+          {
+            "node": "Prepare Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "416a23e5-e39d-558a-bef5-3f85765e69b7",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "description": "Week 6 portfolio workflow: missing-email guard, resilient HTTP request, retry, error output, log failure."
+}

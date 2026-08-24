@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="35" font-family="Arial" font-size="22" font-weight="bold">01 — Learner Profile &amp; Confirmation Builder</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#444"/></marker></defs>
+<line x1="190" y1="150.0" x2="260" y2="150.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="440" y1="150.0" x2="520" y2="150.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="120" rx="10" ry="10" width="150" height="60" fill="#f5f5f5" stroke="#333"/>
+<text x="115.0" y="150.0" text-anchor="middle" font-family="Arial" font-size="13">Manual Trigger</text>
+<rect x="260" y="120" rx="10" ry="10" width="180" height="60" fill="#f5f5f5" stroke="#333"/>
+<text x="350.0" y="150.0" text-anchor="middle" font-family="Arial" font-size="13">Create Learner Profile</text>
+<rect x="520" y="120" rx="10" ry="10" width="200" height="60" fill="#f5f5f5" stroke="#333"/>
+<text x="620.0" y="141.0" text-anchor="middle" font-family="Arial" font-size="13">Build Confirmation</text>
+<text x="620.0" y="159.0" text-anchor="middle" font-family="Arial" font-size="13">Message</text>
+</svg>

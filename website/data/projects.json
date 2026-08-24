@@ -1,0 +1,584 @@
+{
+  "generatedAt": "2026-08-24T11:23:17.676Z",
+  "projects": [
+    {
+      "id": "week-01",
+      "week": 1,
+      "title": "Profile Confirmation Workflow",
+      "subtitle": "A simple proof-of-build workflow that creates profile data and returns a confirmation message.",
+      "category": "Getting Started",
+      "status": "Complete",
+      "publicReady": true,
+      "skills": [
+        "Manual Trigger",
+        "Edit Fields",
+        "Connections",
+        "Execution inspection",
+        "Workflow export"
+      ],
+      "purpose": "Show that I can build, connect, run, inspect, save, and export a simple n8n workflow with clean output.",
+      "painPoints": [
+        "Manual notes are easy to format inconsistently.",
+        "Simple requests can lack a clear confirmation step.",
+        "Early workflow ideas need a safe prototype before connecting live tools."
+      ],
+      "useCases": [
+        "Create a confirmation message after a simple internal request.",
+        "Generate a clean record from manual intake notes.",
+        "Prototype the field structure before connecting a live form or app."
+      ],
+      "trigger": "Manual Trigger",
+      "inputs": [
+        "learner_name",
+        "cohort",
+        "goal",
+        "session_date"
+      ],
+      "mainSteps": [
+        "Start the workflow manually.",
+        "Create profile fields from test data.",
+        "Build a confirmation message from earlier workflow data."
+      ],
+      "logic": "No branching. The focus is node order, connection behavior, and input/output inspection.",
+      "externalTools": [
+        "None"
+      ],
+      "errorHandling": "No dedicated error handling yet.",
+      "output": "A message field confirming the person's name and goal.",
+      "evidenceSummary": "Screenshots show the full canvas, profile output, and final confirmation message.",
+      "limitations": "Manual test data only; no external input source or notification step.",
+      "futureImprovements": "Replace manual data with a form/input trigger.",
+      "workflowDownloads": [
+        {
+          "label": "Download workflow JSON",
+          "path": "assets/projects/week-01/workflows/Class_01_Getting_Started_with_n8n.json"
+        }
+      ],
+      "screenshots": [
+        {
+          "label": "Full workflow canvas",
+          "path": "assets/projects/week-01/screenshots/01_full_workflow_canvas.png"
+        },
+        {
+          "label": "Profile data output",
+          "path": "assets/projects/week-01/screenshots/02_learner_profile_output.png"
+        },
+        {
+          "label": "Confirmation message output",
+          "path": "assets/projects/week-01/screenshots/03_confirmation_message_output.png"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "week-02",
+      "week": 2,
+      "title": "Client Intake Form Normalizer",
+      "subtitle": "A form workflow that cleans submitted fields and creates a readable intake summary.",
+      "category": "Triggers and Data",
+      "status": "Complete",
+      "publicReady": true,
+      "skills": [
+        "Form Trigger",
+        "Workflow data",
+        "JSON view",
+        "Field normalization",
+        "Expressions"
+      ],
+      "purpose": "Capture submitted intake data, normalize field names, and create a reusable summary for review.",
+      "painPoints": [
+        "Form labels often arrive in a format that is awkward to reuse.",
+        "Reviewers lose time reading raw submission fields.",
+        "Small teams need consistent intake summaries before deciding next steps."
+      ],
+      "useCases": [
+        "Turn client inquiry form submissions into a readable review summary.",
+        "Standardize volunteer, event, or application form data before saving it.",
+        "Prepare clean fields for later routing, spreadsheet logging, or email follow-up."
+      ],
+      "trigger": "n8n Form Trigger",
+      "inputs": [
+        "Name",
+        "Email",
+        "Experience Level",
+        "Automation Goal"
+      ],
+      "mainSteps": [
+        "Receive a form submission.",
+        "Normalize form labels into clean field names.",
+        "Create a summary using expressions."
+      ],
+      "logic": "No branching. The project focuses on tracking data from trigger output to final summary.",
+      "externalTools": [
+        "None"
+      ],
+      "errorHandling": "Inspect Normalize Input output when a field is missing or renamed.",
+      "output": "A summary field describing the applicant and requested automation goal.",
+      "evidenceSummary": "Screenshots show the form, raw trigger JSON, normalized output, and two different summary runs.",
+      "limitations": "The workflow does not store submissions permanently.",
+      "futureImprovements": "Send normalized intake data to Google Sheets.",
+      "workflowDownloads": [
+        {
+          "label": "Download workflow JSON",
+          "path": "assets/projects/week-02/workflows/Class_02_Triggers_and_Data.json"
+        }
+      ],
+      "screenshots": [
+        {
+          "label": "Full workflow canvas",
+          "path": "assets/projects/week-02/screenshots/01_full_workflow_canvas.png"
+        },
+        {
+          "label": "Form trigger page",
+          "path": "assets/projects/week-02/screenshots/02_form_trigger_page.png"
+        },
+        {
+          "label": "Form trigger JSON output",
+          "path": "assets/projects/week-02/screenshots/03_form_trigger_json_output.png"
+        },
+        {
+          "label": "Normalized fields output",
+          "path": "assets/projects/week-02/screenshots/04_normalized_fields_output.png"
+        },
+        {
+          "label": "Summary output - run 1",
+          "path": "assets/projects/week-02/screenshots/05_intake_summary_output_run_1.png"
+        },
+        {
+          "label": "Summary output - run 2",
+          "path": "assets/projects/week-02/screenshots/06_intake_summary_output_run_2.png"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "week-03",
+      "week": 3,
+      "title": "Google Sheets Intake Logger",
+      "subtitle": "An intake workflow that writes records to Google Sheets and verifies the destination data.",
+      "category": "Connecting Apps",
+      "status": "Complete - privacy lesson included",
+      "publicReady": true,
+      "skills": [
+        "Google Sheets",
+        "Credentials",
+        "Append Row",
+        "Get Rows",
+        "Destination verification"
+      ],
+      "purpose": "Send normalized intake records to Google Sheets and prove the external write happened.",
+      "painPoints": [
+        "Teams copy form responses into spreadsheets by hand.",
+        "A successful automation run does not always prove the destination data is correct.",
+        "Shared tracking breaks down when records are stored only in one person's inbox."
+      ],
+      "useCases": [
+        "Log new leads, applicants, donors, or signups into a shared spreadsheet.",
+        "Create a lightweight operations tracker without buying a separate CRM.",
+        "Give a team a simple destination they can filter, review, and export."
+      ],
+      "trigger": "n8n Form Trigger",
+      "inputs": [
+        "Name",
+        "Email",
+        "Experience Level",
+        "Automation Goal"
+      ],
+      "mainSteps": [
+        "Receive and normalize intake data.",
+        "Append the record to the Cohort Intake Google Sheet.",
+        "Read rows back into n8n.",
+        "Verify the row directly in Google Sheets."
+      ],
+      "logic": "No branching. The project focuses on app integration and independent destination verification.",
+      "externalTools": [
+        "Google Sheets"
+      ],
+      "errorHandling": "Check credential, sheet ID, tab, and column mapping if the write fails.",
+      "output": "A new spreadsheet row plus rows returned to n8n.",
+      "evidenceSummary": "Screenshots show mapping, append output, read-back output, and the row visible in Google Sheets.",
+      "limitations": "The reusable export uses a placeholder sheet ID and requires a training Google credential after import.",
+      "futureImprovements": "Add required-field validation before appending rows.",
+      "workflowDownloads": [
+        {
+          "label": "Download workflow JSON",
+          "path": "assets/projects/week-03/workflows/Class_03_Connecting_Apps.json"
+        }
+      ],
+      "screenshots": [
+        {
+          "label": "Full workflow canvas",
+          "path": "assets/projects/week-03/screenshots/01_full_workflow_canvas.png"
+        },
+        {
+          "label": "Google Sheets mapping",
+          "path": "assets/projects/week-03/screenshots/02_google_sheets_mapping.png"
+        },
+        {
+          "label": "Append row output",
+          "path": "assets/projects/week-03/screenshots/03_append_row_node_output_sensitive.png"
+        },
+        {
+          "label": "Rows read back into n8n",
+          "path": "assets/projects/week-03/screenshots/04_read_rows_back_output_sensitive.png"
+        },
+        {
+          "label": "Row visible in Google Sheets",
+          "path": "assets/projects/week-03/screenshots/05_google_sheet_row_visible_sensitive.png"
+        }
+      ],
+      "notes": [
+        "This project intentionally keeps the visible training Gmail example as a teaching point: public portfolios should use example.com data or redacted screenshots."
+      ]
+    },
+    {
+      "id": "week-04",
+      "week": 4,
+      "title": "Weather API Enrichment Workflow",
+      "subtitle": "A public API workflow that pulls live weather data and turns nested JSON into usable fields.",
+      "category": "Working with APIs",
+      "status": "Complete",
+      "publicReady": true,
+      "skills": [
+        "HTTP Request",
+        "GET",
+        "Query parameters",
+        "Open-Meteo API",
+        "Nested JSON"
+      ],
+      "purpose": "Demonstrate direct API access when a workflow needs data from a service without a dedicated app node.",
+      "painPoints": [
+        "Useful outside data is often trapped behind APIs instead of app nodes.",
+        "Raw JSON responses can be difficult to read or reuse.",
+        "Manual lookups slow down workflows that depend on current external information."
+      ],
+      "useCases": [
+        "Enrich a record with live public data before routing or reporting.",
+        "Check location-based context such as weather before scheduling field work.",
+        "Prototype API lookups before connecting a paid or private system."
+      ],
+      "trigger": "Manual Trigger",
+      "inputs": [
+        "applicant_name",
+        "city",
+        "latitude",
+        "longitude"
+      ],
+      "mainSteps": [
+        "Create sample applicant and city fields.",
+        "Call Open-Meteo with latitude and longitude query parameters.",
+        "Inspect nested current_weather JSON.",
+        "Extract temperature and windspeed into a clean result."
+      ],
+      "logic": "No branching. The project focuses on API request/response handling.",
+      "externalTools": [
+        "Open-Meteo public API"
+      ],
+      "errorHandling": "A forced 404 screenshot is preserved as repaired learning evidence; the final export uses the correct URL.",
+      "output": "Clean temperature, windspeed, and city weather summary fields.",
+      "evidenceSummary": "Screenshots show the request/response, nested fields, final result, and repaired 404 learning artifact.",
+      "limitations": "Weather data is live and changes over time.",
+      "futureImprovements": "Add explicit API failure routing and fallback messaging.",
+      "workflowDownloads": [
+        {
+          "label": "Download workflow JSON",
+          "path": "assets/projects/week-04/workflows/Class_04_Working_with_APIs.json"
+        }
+      ],
+      "screenshots": [
+        {
+          "label": "Full workflow canvas",
+          "path": "assets/projects/week-04/screenshots/01_full_workflow_canvas.png"
+        },
+        {
+          "label": "Successful API response",
+          "path": "assets/projects/week-04/screenshots/02_successful_api_response_json.png"
+        },
+        {
+          "label": "Nested weather fields",
+          "path": "assets/projects/week-04/screenshots/03_nested_weather_fields.png"
+        },
+        {
+          "label": "Final weather summary",
+          "path": "assets/projects/week-04/screenshots/04_final_weather_summary_output.png"
+        },
+        {
+          "label": "Forced 404 learning error",
+          "path": "assets/projects/week-04/screenshots/05_forced_404_learning_error.png"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "week-05",
+      "week": 5,
+      "title": "Applicant Routing Workflow",
+      "subtitle": "A rule-based routing workflow with tested IF paths, Switch routes, fallback, and merged output.",
+      "category": "Logic and Branching",
+      "status": "Complete",
+      "publicReady": true,
+      "skills": [
+        "IF",
+        "Switch",
+        "Fallback routing",
+        "Merge",
+        "Branch testing"
+      ],
+      "purpose": "Make deterministic routing decisions from applicant data and prove each important path was tested.",
+      "painPoints": [
+        "Incoming requests get delayed when every item needs manual sorting.",
+        "Unclear submissions can disappear if there is no fallback route.",
+        "Rule-based workflows need evidence that each branch was tested."
+      ],
+      "useCases": [
+        "Route leads to the right follow-up path based on request type.",
+        "Send unclear or incomplete submissions to manual review instead of dropping them.",
+        "Separate beginner, advanced, business, personal, or ministry requests for different next steps."
+      ],
+      "trigger": "Manual Trigger",
+      "inputs": [
+        "applicant_name",
+        "email",
+        "experience_level",
+        "automation_goal"
+      ],
+      "mainSteps": [
+        "Use an IF node to separate beginners from non-beginners.",
+        "Use a Switch node to route beginner goals by category.",
+        "Catch unexpected goal text with fallback.",
+        "Merge routes into a final result."
+      ],
+      "logic": "Beginner records route by goal: business, ministry, personal, or fallback. Non-beginners and blank experience values go to review.",
+      "externalTools": [
+        "None"
+      ],
+      "errorHandling": "Fallback handles unexpected goal text. Blank experience is intentionally shown routing to review.",
+      "output": "final_status and final_message.",
+      "evidenceSummary": "Screenshots prove IF true/false behavior, all named Switch routes, fallback, blank-experience review, and final output.",
+      "limitations": "Rules are simple string checks and depend on clean input.",
+      "futureImprovements": "Add required-field guards, route-specific final messages, and a saved review queue.",
+      "workflowDownloads": [
+        {
+          "label": "Download workflow JSON",
+          "path": "assets/projects/week-05/workflows/Class_05_Logic_and_Branching.json"
+        }
+      ],
+      "screenshots": [
+        {
+          "label": "Full workflow canvas",
+          "path": "assets/projects/week-05/screenshots/01_full_workflow_canvas.png"
+        },
+        {
+          "label": "IF true beginner/business execution",
+          "path": "assets/projects/week-05/screenshots/02_if_true_beginner_business_execution.png"
+        },
+        {
+          "label": "IF false review execution",
+          "path": "assets/projects/week-05/screenshots/03_if_false_review_path_execution.png"
+        },
+        {
+          "label": "Switch rules configuration",
+          "path": "assets/projects/week-05/screenshots/04_switch_rules_configuration.png"
+        },
+        {
+          "label": "Additional review path execution",
+          "path": "assets/projects/week-05/screenshots/05_review_path_additional_execution.png"
+        },
+        {
+          "label": "Blank experience test",
+          "path": "assets/projects/week-05/screenshots/06_blank_experience_review_path_test.png"
+        },
+        {
+          "label": "Fallback route execution",
+          "path": "assets/projects/week-05/screenshots/07_fallback_route_unexpected_goal_execution.png"
+        },
+        {
+          "label": "Final merged output",
+          "path": "assets/projects/week-05/screenshots/08_final_merged_output.png"
+        },
+        {
+          "label": "Ministry route execution",
+          "path": "assets/projects/week-05/screenshots/09_ministry_route_execution.png"
+        },
+        {
+          "label": "Personal route execution",
+          "path": "assets/projects/week-05/screenshots/10_personal_route_execution.png"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "week-06",
+      "week": 6,
+      "title": "Resilient API Workflow and Error Handler",
+      "subtitle": "A workflow that plans for missing data and API failures using retries, error outputs, and a central handler.",
+      "category": "Error Handling",
+      "status": "Complete - HTTP log proof recommended",
+      "publicReady": true,
+      "skills": [
+        "Retry On Fail",
+        "Continue using error output",
+        "Stop and Error",
+        "Error Trigger",
+        "Central handler"
+      ],
+      "purpose": "Show that I can plan for failure instead of assuming every external call succeeds.",
+      "painPoints": [
+        "Workflows can fail silently when required fields are missing.",
+        "Temporary API errors can stop an otherwise useful process.",
+        "Owners need a clear way to inspect failures without guessing what happened."
+      ],
+      "useCases": [
+        "Stop a workflow when required contact information is missing.",
+        "Retry temporary API failures before sending an item to review.",
+        "Create a central error-handling pattern for important prototype workflows."
+      ],
+      "trigger": "Manual Trigger for the main workflow; Error Trigger for the handler workflow.",
+      "inputs": [
+        "applicant_name",
+        "email",
+        "city",
+        "latitude",
+        "longitude"
+      ],
+      "mainSteps": [
+        "Guard against missing email.",
+        "Stop deliberately when email is missing.",
+        "Call Open-Meteo with retry enabled.",
+        "Use error output for failed HTTP calls.",
+        "Attach a separate Cohort Error Handler workflow."
+      ],
+      "logic": "Missing email routes to Stop and Error. Valid records continue to the resilient weather lookup.",
+      "externalTools": [
+        "Open-Meteo public API",
+        "n8n Error Trigger workflow"
+      ],
+      "errorHandling": "HTTP retry is enabled with 3 tries and a 2000 ms wait. The HTTP node uses continueErrorOutput. The separate handler builds an alert preview from workflow-level failures.",
+      "output": "A normal weather result, a logged lookup failure, or an explicit Stop and Error failure.",
+      "evidenceSummary": "Screenshots prove the happy path, attached handler settings, and Stop and Error handler output with a redacted public-safe version.",
+      "limitations": "A screenshot of HTTP error output reaching Log Failure is still recommended for the most complete evidence set.",
+      "futureImprovements": "Persist incident records and send central alerts to a real notification channel.",
+      "workflowDownloads": [
+        {
+          "label": "Download main workflow JSON",
+          "path": "assets/projects/week-06/workflows/Class_06_Error_Handling.json"
+        },
+        {
+          "label": "Download error handler JSON",
+          "path": "assets/projects/week-06/workflows/Cohort_Error_Handler.json"
+        }
+      ],
+      "screenshots": [
+        {
+          "label": "Happy path complete run",
+          "path": "assets/projects/week-06/screenshots/01_happy_path_complete_run.png"
+        },
+        {
+          "label": "Internal handler evidence with sensitive URL",
+          "path": "assets/projects/week-06/screenshots/02_error_handler_stop_and_error_output_sensitive_url.png"
+        },
+        {
+          "label": "Error workflow attached settings",
+          "path": "assets/projects/week-06/screenshots/03_error_workflow_attached_settings.png"
+        },
+        {
+          "label": "Redacted handler output",
+          "path": "assets/projects/week-06/screenshots/04_error_handler_stop_and_error_output_redacted.png"
+        }
+      ],
+      "notes": [
+        "The redacted handler screenshot is the safer public version. The unredacted internal screenshot is retained as preserved evidence."
+      ]
+    },
+    {
+      "id": "week-07",
+      "week": 7,
+      "title": "AI Intake Summarizer and Classifier",
+      "subtitle": "An AI-assisted intake workflow that returns structured JSON and routes results with deterministic n8n logic.",
+      "category": "AI-Powered Automation",
+      "status": "Complete - second run recommended",
+      "publicReady": true,
+      "skills": [
+        "OpenRouter",
+        "AI prompt",
+        "Structured JSON",
+        "Output parser",
+        "Switch routing",
+        "Fallback"
+      ],
+      "purpose": "Use AI to summarize messy goal text while keeping final routing decisions inspectable in n8n.",
+      "painPoints": [
+        "Long free-text submissions take time to interpret.",
+        "AI output can be inconsistent if the workflow does not require structure.",
+        "Teams need human-review fallbacks when a category is unclear."
+      ],
+      "useCases": [
+        "Summarize long intake responses before a human reviews them.",
+        "Classify messages into clear categories for follow-up.",
+        "Use AI for first-pass interpretation while keeping the final workflow route auditable."
+      ],
+      "trigger": "Manual Trigger",
+      "inputs": [
+        "applicant_name",
+        "experience_level",
+        "automation_goal"
+      ],
+      "mainSteps": [
+        "Create fictional applicant data.",
+        "Send minimum needed fields to the AI chain.",
+        "Return summary and category as structured JSON.",
+        "Route on output.category with a Switch node."
+      ],
+      "logic": "Allowed categories are business, ministry, personal, and unclear. Unexpected or unclear results go to manual review.",
+      "externalTools": [
+        "OpenRouter model: openrouter/free"
+      ],
+      "errorHandling": "The OpenRouter model retries twice with a 5000 ms wait. Structured output constrains expected fields.",
+      "output": "A structured summary/category object plus a deterministic review route.",
+      "evidenceSummary": "Screenshots prove prompt setup, model ID, structured output, Switch configuration, ministry route, personal route, and unclear fallback.",
+      "limitations": "AI wording and classification can vary; a second AI run is recommended to demonstrate this variation.",
+      "futureImprovements": "Add evaluation notes comparing expected categories to actual AI outputs.",
+      "workflowDownloads": [
+        {
+          "label": "Download workflow JSON",
+          "path": "assets/projects/week-07/workflows/Class_07_AI_Powered_Automation.json"
+        }
+      ],
+      "screenshots": [
+        {
+          "label": "Full workflow canvas",
+          "path": "assets/projects/week-07/screenshots/01_full_workflow_canvas.png"
+        },
+        {
+          "label": "Prompt configuration",
+          "path": "assets/projects/week-07/screenshots/02_ai_prompt_configuration_no_key.png"
+        },
+        {
+          "label": "OpenRouter model ID",
+          "path": "assets/projects/week-07/screenshots/03_openrouter_model_id_openrouter_free.png"
+        },
+        {
+          "label": "Structured JSON output",
+          "path": "assets/projects/week-07/screenshots/04_structured_json_output_ministry.png"
+        },
+        {
+          "label": "Switch configuration",
+          "path": "assets/projects/week-07/screenshots/05_switch_configuration_category_routes.png"
+        },
+        {
+          "label": "Ministry route execution",
+          "path": "assets/projects/week-07/screenshots/06_successful_ministry_route_execution.png"
+        },
+        {
+          "label": "Unclear fallback output",
+          "path": "assets/projects/week-07/screenshots/07_unclear_fallback_route_output.png"
+        },
+        {
+          "label": "Personal route execution",
+          "path": "assets/projects/week-07/screenshots/08_successful_personal_route_execution.png"
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

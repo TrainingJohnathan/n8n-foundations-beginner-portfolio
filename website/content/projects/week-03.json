@@ -1,0 +1,52 @@
+{
+  "id": "week-03",
+  "week": 3,
+  "title": "Google Sheets Intake Logger",
+  "subtitle": "An intake workflow that writes records to Google Sheets and verifies the destination data.",
+  "category": "Connecting Apps",
+  "status": "Complete - privacy lesson included",
+  "publicReady": true,
+  "skills": ["Google Sheets", "Credentials", "Append Row", "Get Rows", "Destination verification"],
+  "purpose": "Send normalized intake records to Google Sheets and prove the external write happened.",
+  "painPoints": [
+    "Teams copy form responses into spreadsheets by hand.",
+    "A successful automation run does not always prove the destination data is correct.",
+    "Shared tracking breaks down when records are stored only in one person's inbox."
+  ],
+  "useCases": [
+    "Log new leads, applicants, donors, or signups into a shared spreadsheet.",
+    "Create a lightweight operations tracker without buying a separate CRM.",
+    "Give a team a simple destination they can filter, review, and export."
+  ],
+  "trigger": "n8n Form Trigger",
+  "inputs": ["Name", "Email", "Experience Level", "Automation Goal"],
+  "mainSteps": [
+    "Receive and normalize intake data.",
+    "Append the record to the Cohort Intake Google Sheet.",
+    "Read rows back into n8n.",
+    "Verify the row directly in Google Sheets."
+  ],
+  "logic": "No branching. The project focuses on app integration and independent destination verification.",
+  "externalTools": ["Google Sheets"],
+  "errorHandling": "Check credential, sheet ID, tab, and column mapping if the write fails.",
+  "output": "A new spreadsheet row plus rows returned to n8n.",
+  "evidenceSummary": "Screenshots show mapping, append output, read-back output, and the row visible in Google Sheets.",
+  "limitations": "The reusable export uses a placeholder sheet ID and requires a training Google credential after import.",
+  "futureImprovements": "Add required-field validation before appending rows.",
+  "workflowDownloads": [
+    {
+      "label": "Download workflow JSON",
+      "path": "assets/projects/week-03/workflows/Class_03_Connecting_Apps.json"
+    }
+  ],
+  "screenshots": [
+    {"label": "Full workflow canvas", "path": "assets/projects/week-03/screenshots/01_full_workflow_canvas.png"},
+    {"label": "Google Sheets mapping", "path": "assets/projects/week-03/screenshots/02_google_sheets_mapping.png"},
+    {"label": "Append row output", "path": "assets/projects/week-03/screenshots/03_append_row_node_output_sensitive.png"},
+    {"label": "Rows read back into n8n", "path": "assets/projects/week-03/screenshots/04_read_rows_back_output_sensitive.png"},
+    {"label": "Row visible in Google Sheets", "path": "assets/projects/week-03/screenshots/05_google_sheet_row_visible_sensitive.png"}
+  ],
+  "notes": [
+    "This project intentionally keeps the visible training Gmail example as a teaching point: public portfolios should use example.com data or redacted screenshots."
+  ]
+}

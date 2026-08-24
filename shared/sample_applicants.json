@@ -1,0 +1,47 @@
+[
+  {
+    "applicant_name": "Ama Mensah",
+    "email": "ama.mensah@example.com",
+    "experience_level": "beginner",
+    "automation_goal": "I run a small catering business and want to automate customer inquiries, event requests, and follow-up messages.",
+    "city": "Accra",
+    "latitude": 5.56,
+    "longitude": -0.2
+  },
+  {
+    "applicant_name": "Kojo Asare",
+    "email": "kojo.asare@example.com",
+    "experience_level": "intermediate",
+    "automation_goal": "I want to improve internal approval workflows for a growing professional services company.",
+    "city": "Kumasi",
+    "latitude": 6.6885,
+    "longitude": -1.6244
+  },
+  {
+    "applicant_name": "Esi Boateng",
+    "email": "esi.boateng@example.com",
+    "experience_level": "beginner",
+    "automation_goal": "Our ministry collects volunteer interest forms and I want to reduce manual follow-up.",
+    "city": "Takoradi",
+    "latitude": 4.8845,
+    "longitude": -1.7554
+  },
+  {
+    "applicant_name": "Yaw Owusu",
+    "email": "yaw.owusu@example.com",
+    "experience_level": "advanced",
+    "automation_goal": "I want personal automations for organizing reading notes and reminders.",
+    "city": "Tamale",
+    "latitude": 9.4034,
+    "longitude": -0.8424
+  },
+  {
+    "applicant_name": "Fallback Test",
+    "email": "fallback@example.com",
+    "experience_level": "",
+    "automation_goal": "community events",
+    "city": "Accra",
+    "latitude": 5.56,
+    "longitude": -0.2
+  }
+]

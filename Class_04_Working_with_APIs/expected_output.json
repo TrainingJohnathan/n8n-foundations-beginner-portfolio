@@ -1,0 +1,11 @@
+{
+  "note": "Weather values are live and therefore intentionally not hard-coded.",
+  "expected_fields": [
+    "current_weather.temperature",
+    "current_weather.windspeed",
+    "temperature_c",
+    "windspeed",
+    "summary"
+  ],
+  "success_condition": "HTTP request succeeds and the final summary changes when latitude/longitude change."
+}

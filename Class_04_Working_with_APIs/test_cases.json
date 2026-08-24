@@ -1,0 +1,15 @@
+[
+  {
+    "case": "Accra",
+    "expected": "Successful response containing current_weather; summary names Accra."
+  },
+  {
+    "case": "Kumasi",
+    "expected": "Successful response using Kumasi coordinates; summary changes."
+  },
+  {
+    "case": "Forced 404 learning test",
+    "action": "Temporarily alter the URL path, read the error/status, then restore it before exporting.",
+    "expected": "Failure is understood, then the workflow is repaired."
+  }
+]

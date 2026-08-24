@@ -1,0 +1,47 @@
+{
+  "id": "week-01",
+  "week": 1,
+  "title": "Profile Confirmation Workflow",
+  "subtitle": "A simple proof-of-build workflow that creates profile data and returns a confirmation message.",
+  "category": "Getting Started",
+  "status": "Complete",
+  "publicReady": true,
+  "skills": ["Manual Trigger", "Edit Fields", "Connections", "Execution inspection", "Workflow export"],
+  "purpose": "Show that I can build, connect, run, inspect, save, and export a simple n8n workflow with clean output.",
+  "painPoints": [
+    "Manual notes are easy to format inconsistently.",
+    "Simple requests can lack a clear confirmation step.",
+    "Early workflow ideas need a safe prototype before connecting live tools."
+  ],
+  "useCases": [
+    "Create a confirmation message after a simple internal request.",
+    "Generate a clean record from manual intake notes.",
+    "Prototype the field structure before connecting a live form or app."
+  ],
+  "trigger": "Manual Trigger",
+  "inputs": ["learner_name", "cohort", "goal", "session_date"],
+  "mainSteps": [
+    "Start the workflow manually.",
+    "Create profile fields from test data.",
+    "Build a confirmation message from earlier workflow data."
+  ],
+  "logic": "No branching. The focus is node order, connection behavior, and input/output inspection.",
+  "externalTools": ["None"],
+  "errorHandling": "No dedicated error handling yet.",
+  "output": "A message field confirming the person's name and goal.",
+  "evidenceSummary": "Screenshots show the full canvas, profile output, and final confirmation message.",
+  "limitations": "Manual test data only; no external input source or notification step.",
+  "futureImprovements": "Replace manual data with a form/input trigger.",
+  "workflowDownloads": [
+    {
+      "label": "Download workflow JSON",
+      "path": "assets/projects/week-01/workflows/Class_01_Getting_Started_with_n8n.json"
+    }
+  ],
+  "screenshots": [
+    {"label": "Full workflow canvas", "path": "assets/projects/week-01/screenshots/01_full_workflow_canvas.png"},
+    {"label": "Profile data output", "path": "assets/projects/week-01/screenshots/02_learner_profile_output.png"},
+    {"label": "Confirmation message output", "path": "assets/projects/week-01/screenshots/03_confirmation_message_output.png"}
+  ],
+  "notes": []
+}

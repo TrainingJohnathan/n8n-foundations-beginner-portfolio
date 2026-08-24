@@ -1,0 +1,56 @@
+{
+  "id": "week-06",
+  "week": 6,
+  "title": "Resilient API Workflow and Error Handler",
+  "subtitle": "A workflow that plans for missing data and API failures using retries, error outputs, and a central handler.",
+  "category": "Error Handling",
+  "status": "Complete - HTTP log proof recommended",
+  "publicReady": true,
+  "skills": ["Retry On Fail", "Continue using error output", "Stop and Error", "Error Trigger", "Central handler"],
+  "purpose": "Show that I can plan for failure instead of assuming every external call succeeds.",
+  "painPoints": [
+    "Workflows can fail silently when required fields are missing.",
+    "Temporary API errors can stop an otherwise useful process.",
+    "Owners need a clear way to inspect failures without guessing what happened."
+  ],
+  "useCases": [
+    "Stop a workflow when required contact information is missing.",
+    "Retry temporary API failures before sending an item to review.",
+    "Create a central error-handling pattern for important prototype workflows."
+  ],
+  "trigger": "Manual Trigger for the main workflow; Error Trigger for the handler workflow.",
+  "inputs": ["applicant_name", "email", "city", "latitude", "longitude"],
+  "mainSteps": [
+    "Guard against missing email.",
+    "Stop deliberately when email is missing.",
+    "Call Open-Meteo with retry enabled.",
+    "Use error output for failed HTTP calls.",
+    "Attach a separate Cohort Error Handler workflow."
+  ],
+  "logic": "Missing email routes to Stop and Error. Valid records continue to the resilient weather lookup.",
+  "externalTools": ["Open-Meteo public API", "n8n Error Trigger workflow"],
+  "errorHandling": "HTTP retry is enabled with 3 tries and a 2000 ms wait. The HTTP node uses continueErrorOutput. The separate handler builds an alert preview from workflow-level failures.",
+  "output": "A normal weather result, a logged lookup failure, or an explicit Stop and Error failure.",
+  "evidenceSummary": "Screenshots prove the happy path, attached handler settings, and Stop and Error handler output with a redacted public-safe version.",
+  "limitations": "A screenshot of HTTP error output reaching Log Failure is still recommended for the most complete evidence set.",
+  "futureImprovements": "Persist incident records and send central alerts to a real notification channel.",
+  "workflowDownloads": [
+    {
+      "label": "Download main workflow JSON",
+      "path": "assets/projects/week-06/workflows/Class_06_Error_Handling.json"
+    },
+    {
+      "label": "Download error handler JSON",
+      "path": "assets/projects/week-06/workflows/Cohort_Error_Handler.json"
+    }
+  ],
+  "screenshots": [
+    {"label": "Happy path complete run", "path": "assets/projects/week-06/screenshots/01_happy_path_complete_run.png"},
+    {"label": "Internal handler evidence with sensitive URL", "path": "assets/projects/week-06/screenshots/02_error_handler_stop_and_error_output_sensitive_url.png"},
+    {"label": "Error workflow attached settings", "path": "assets/projects/week-06/screenshots/03_error_workflow_attached_settings.png"},
+    {"label": "Redacted handler output", "path": "assets/projects/week-06/screenshots/04_error_handler_stop_and_error_output_redacted.png"}
+  ],
+  "notes": [
+    "The redacted handler screenshot is the safer public version. The unredacted internal screenshot is retained as preserved evidence."
+  ]
+}

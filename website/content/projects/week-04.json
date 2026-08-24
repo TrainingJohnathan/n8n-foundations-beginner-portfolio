@@ -1,0 +1,50 @@
+{
+  "id": "week-04",
+  "week": 4,
+  "title": "Weather API Enrichment Workflow",
+  "subtitle": "A public API workflow that pulls live weather data and turns nested JSON into usable fields.",
+  "category": "Working with APIs",
+  "status": "Complete",
+  "publicReady": true,
+  "skills": ["HTTP Request", "GET", "Query parameters", "Open-Meteo API", "Nested JSON"],
+  "purpose": "Demonstrate direct API access when a workflow needs data from a service without a dedicated app node.",
+  "painPoints": [
+    "Useful outside data is often trapped behind APIs instead of app nodes.",
+    "Raw JSON responses can be difficult to read or reuse.",
+    "Manual lookups slow down workflows that depend on current external information."
+  ],
+  "useCases": [
+    "Enrich a record with live public data before routing or reporting.",
+    "Check location-based context such as weather before scheduling field work.",
+    "Prototype API lookups before connecting a paid or private system."
+  ],
+  "trigger": "Manual Trigger",
+  "inputs": ["applicant_name", "city", "latitude", "longitude"],
+  "mainSteps": [
+    "Create sample applicant and city fields.",
+    "Call Open-Meteo with latitude and longitude query parameters.",
+    "Inspect nested current_weather JSON.",
+    "Extract temperature and windspeed into a clean result."
+  ],
+  "logic": "No branching. The project focuses on API request/response handling.",
+  "externalTools": ["Open-Meteo public API"],
+  "errorHandling": "A forced 404 screenshot is preserved as repaired learning evidence; the final export uses the correct URL.",
+  "output": "Clean temperature, windspeed, and city weather summary fields.",
+  "evidenceSummary": "Screenshots show the request/response, nested fields, final result, and repaired 404 learning artifact.",
+  "limitations": "Weather data is live and changes over time.",
+  "futureImprovements": "Add explicit API failure routing and fallback messaging.",
+  "workflowDownloads": [
+    {
+      "label": "Download workflow JSON",
+      "path": "assets/projects/week-04/workflows/Class_04_Working_with_APIs.json"
+    }
+  ],
+  "screenshots": [
+    {"label": "Full workflow canvas", "path": "assets/projects/week-04/screenshots/01_full_workflow_canvas.png"},
+    {"label": "Successful API response", "path": "assets/projects/week-04/screenshots/02_successful_api_response_json.png"},
+    {"label": "Nested weather fields", "path": "assets/projects/week-04/screenshots/03_nested_weather_fields.png"},
+    {"label": "Final weather summary", "path": "assets/projects/week-04/screenshots/04_final_weather_summary_output.png"},
+    {"label": "Forced 404 learning error", "path": "assets/projects/week-04/screenshots/05_forced_404_learning_error.png"}
+  ],
+  "notes": []
+}

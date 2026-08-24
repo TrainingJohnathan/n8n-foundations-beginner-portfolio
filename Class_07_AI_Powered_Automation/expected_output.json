@@ -1,0 +1,7 @@
+{
+  "output": {
+    "summary": "AI-generated summary; exact wording may vary.",
+    "category": "business|ministry|personal|unclear"
+  },
+  "routing": "Switch should route using output.category; malformed/unexpected output must use fallback."
+}

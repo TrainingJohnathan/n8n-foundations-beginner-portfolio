@@ -1,0 +1,19 @@
+{
+  "normal": {
+    "result": "Prepare Result runs"
+  },
+  "http_failure": {
+    "status": "lookup_failed",
+    "error_note": "message from HTTP node"
+  },
+  "missing_email": {
+    "error": "Application rejected: missing email address."
+  },
+  "error_handler": {
+    "fields": [
+      "failed_workflow",
+      "error_message",
+      "execution_url"
+    ]
+  }
+}

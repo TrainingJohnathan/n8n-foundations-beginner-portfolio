@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "business",
+        "ministry",
+        "personal",
+        "unclear"
+      ]
+    }
+  },
+  "required": [
+    "summary",
+    "category"
+  ],
+  "additionalProperties": false
+}

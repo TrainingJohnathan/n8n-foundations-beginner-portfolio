@@ -1,0 +1,10 @@
+[
+  {
+    "case": "Append Ama",
+    "expected": "One new row appears in the configured Cohort Intake sheet."
+  },
+  {
+    "case": "Append Kojo",
+    "expected": "A second row appears and Read Rows Back returns both records as n8n items."
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "name": "Class 1 - My First n8n Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -600,
+        0
+      ],
+      "id": "3fbd3d0d-954d-5b1b-afef-aec23fbf330b",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54ddfec6-c660-563b-827a-632caa61bf2d",
+              "name": "learner_name",
+              "value": "Ama Mensah",
+              "type": "string"
+            },
+            {
+              "id": "176839c4-35f9-502b-ac5b-c11d144a3bc6",
+              "name": "cohort",
+              "value": "n8n Foundations Beginner Cohort",
+              "type": "string"
+            },
+            {
+              "id": "afac2b39-0d41-5d92-8c71-c987d64ddba1",
+              "name": "goal",
+              "value": "Learn to build reliable business automations",
+              "type": "string"
+            },
+            {
+              "id": "bfcf45f7-9e30-55d4-8409-07e4020f28be",
+              "name": "session_date",
+              "value": "2026-07-11",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -320,
+        0
+      ],
+      "id": "bf1494a2-4b2e-5aa3-a9bc-e8efab5fffe3",
+      "name": "Create Learner Profile"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7279a3b-ba4d-5550-bf8a-41ff330e0739",
+              "name": "message",
+              "value": "=Welcome {{ $json.learner_name }}! Your goal is: {{ $json.goal }}.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -20,
+        0
+      ],
+      "id": "3542bcf7-f05f-54bb-961d-5cc3831262ce",
+      "name": "Build Confirmation Message"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Create Learner Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Learner Profile": {
+      "main": [
+        [
+          {
+            "node": "Build Confirmation Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "51f85328-5075-5f7d-9e7a-c01bf126b096",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "description": "Week 1 portfolio workflow: Manual Trigger -> learner profile -> confirmation message."
+}

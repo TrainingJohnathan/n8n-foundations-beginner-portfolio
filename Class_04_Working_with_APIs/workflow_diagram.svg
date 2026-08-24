@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="360" viewBox="0 0 910 360">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="35" font-family="Arial" font-size="22" font-weight="bold">04 — Live Weather Data Enrichment</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#444"/></marker></defs>
+<line x1="170" y1="150.0" x2="230" y2="150.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="390" y1="150.0" x2="450" y2="150.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="620" y1="150.0" x2="690" y2="150.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="120" rx="10" ry="10" width="140" height="60" fill="#f5f5f5" stroke="#333"/>
+<text x="100.0" y="150.0" text-anchor="middle" font-family="Arial" font-size="13">Manual Trigger</text>
+<rect x="230" y="120" rx="10" ry="10" width="160" height="60" fill="#f5f5f5" stroke="#333"/>
+<text x="310.0" y="150.0" text-anchor="middle" font-family="Arial" font-size="13">Applicant &amp; City</text>
+<rect x="450" y="120" rx="10" ry="10" width="170" height="60" fill="#f5f5f5" stroke="#333"/>
+<text x="535.0" y="150.0" text-anchor="middle" font-family="Arial" font-size="13">HTTP: Get Weather</text>
+<rect x="690" y="120" rx="10" ry="10" width="160" height="60" fill="#f5f5f5" stroke="#333"/>
+<text x="770.0" y="150.0" text-anchor="middle" font-family="Arial" font-size="13">Prepare Result</text>
+</svg>

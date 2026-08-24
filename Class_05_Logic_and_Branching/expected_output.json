@@ -1,0 +1,17 @@
+{
+  "business": {
+    "final_status": "business"
+  },
+  "ministry": {
+    "final_status": "ministry"
+  },
+  "personal": {
+    "final_status": "personal"
+  },
+  "fallback": {
+    "final_status": "fallback_review"
+  },
+  "non_beginner": {
+    "final_status": "review"
+  }
+}

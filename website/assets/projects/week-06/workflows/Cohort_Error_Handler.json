@@ -1,0 +1,109 @@
+{
+  "name": "Cohort Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        0
+      ],
+      "id": "079c1bea-87ae-52a6-83cf-ae47d2c633e8",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ff17056a-df05-5248-9f1f-25d5010c52de",
+              "name": "failed_workflow",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            },
+            {
+              "id": "4f7a0788-d7ea-5c59-9667-b7e7b2b4e0f7",
+              "name": "error_message",
+              "value": "={{ $json.execution.error.message }}",
+              "type": "string"
+            },
+            {
+              "id": "0dad4ab9-f5df-5b94-88bd-3391167a6bc5",
+              "name": "execution_url",
+              "value": "={{ $json.execution.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -220,
+        0
+      ],
+      "id": "f86f5d3b-74e7-5370-b8d6-9945486a0968",
+      "name": "Build Alert"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "03ebbe7d-fd09-5fc6-af72-4db702522475",
+              "name": "alert",
+              "value": "=Workflow '{{ $json.failed_workflow }}' failed: {{ $json.error_message }} | {{ $json.execution_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        100,
+        0
+      ],
+      "id": "742c72d0-58fc-5979-9029-6a24394f33ae",
+      "name": "Alert Preview"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Build Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Alert": {
+      "main": [
+        [
+          {
+            "node": "Alert Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "641a72cf-5b76-5e8d-bbf1-d93603c37a09",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "description": "Week 6 shared error workflow: Error Trigger -> build alert -> preview."
+}

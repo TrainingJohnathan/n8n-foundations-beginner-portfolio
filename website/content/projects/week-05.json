@@ -1,0 +1,55 @@
+{
+  "id": "week-05",
+  "week": 5,
+  "title": "Applicant Routing Workflow",
+  "subtitle": "A rule-based routing workflow with tested IF paths, Switch routes, fallback, and merged output.",
+  "category": "Logic and Branching",
+  "status": "Complete",
+  "publicReady": true,
+  "skills": ["IF", "Switch", "Fallback routing", "Merge", "Branch testing"],
+  "purpose": "Make deterministic routing decisions from applicant data and prove each important path was tested.",
+  "painPoints": [
+    "Incoming requests get delayed when every item needs manual sorting.",
+    "Unclear submissions can disappear if there is no fallback route.",
+    "Rule-based workflows need evidence that each branch was tested."
+  ],
+  "useCases": [
+    "Route leads to the right follow-up path based on request type.",
+    "Send unclear or incomplete submissions to manual review instead of dropping them.",
+    "Separate beginner, advanced, business, personal, or ministry requests for different next steps."
+  ],
+  "trigger": "Manual Trigger",
+  "inputs": ["applicant_name", "email", "experience_level", "automation_goal"],
+  "mainSteps": [
+    "Use an IF node to separate beginners from non-beginners.",
+    "Use a Switch node to route beginner goals by category.",
+    "Catch unexpected goal text with fallback.",
+    "Merge routes into a final result."
+  ],
+  "logic": "Beginner records route by goal: business, ministry, personal, or fallback. Non-beginners and blank experience values go to review.",
+  "externalTools": ["None"],
+  "errorHandling": "Fallback handles unexpected goal text. Blank experience is intentionally shown routing to review.",
+  "output": "final_status and final_message.",
+  "evidenceSummary": "Screenshots prove IF true/false behavior, all named Switch routes, fallback, blank-experience review, and final output.",
+  "limitations": "Rules are simple string checks and depend on clean input.",
+  "futureImprovements": "Add required-field guards, route-specific final messages, and a saved review queue.",
+  "workflowDownloads": [
+    {
+      "label": "Download workflow JSON",
+      "path": "assets/projects/week-05/workflows/Class_05_Logic_and_Branching.json"
+    }
+  ],
+  "screenshots": [
+    {"label": "Full workflow canvas", "path": "assets/projects/week-05/screenshots/01_full_workflow_canvas.png"},
+    {"label": "IF true beginner/business execution", "path": "assets/projects/week-05/screenshots/02_if_true_beginner_business_execution.png"},
+    {"label": "IF false review execution", "path": "assets/projects/week-05/screenshots/03_if_false_review_path_execution.png"},
+    {"label": "Switch rules configuration", "path": "assets/projects/week-05/screenshots/04_switch_rules_configuration.png"},
+    {"label": "Additional review path execution", "path": "assets/projects/week-05/screenshots/05_review_path_additional_execution.png"},
+    {"label": "Blank experience test", "path": "assets/projects/week-05/screenshots/06_blank_experience_review_path_test.png"},
+    {"label": "Fallback route execution", "path": "assets/projects/week-05/screenshots/07_fallback_route_unexpected_goal_execution.png"},
+    {"label": "Final merged output", "path": "assets/projects/week-05/screenshots/08_final_merged_output.png"},
+    {"label": "Ministry route execution", "path": "assets/projects/week-05/screenshots/09_ministry_route_execution.png"},
+    {"label": "Personal route execution", "path": "assets/projects/week-05/screenshots/10_personal_route_execution.png"}
+  ],
+  "notes": []
+}

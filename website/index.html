@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ama Mensah - n8n Automation Portfolio</title>
+    <meta name="description" content="Ama Mensah's n8n automation portfolio, combining a Data Analytics background with tested workflows, real evidence screenshots, and downloadable workflow exports.">
+    <meta property="og:title" content="Ama Mensah - n8n Automation Portfolio">
+    <meta property="og:description" content="Client-facing n8n work samples from a beginner automation builder with a Data Analytics background.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="Ama Mensah portfolio home">
+          <span class="brand-mark">AM</span>
+          <span>Ama Mensah</span>
+        </a>
+        <div class="nav-links">
+          <a href="#projects">Work</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#work-with-me">Work With Me</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="app">
+      <section class="loading" aria-live="polite">Loading work samples...</section>
+    </main>
+
+    <template id="project-card-template">
+      <article class="project-card">
+        <a class="project-card-link" href="#">
+          <img alt="" class="project-thumb" loading="eager">
+          <div class="project-card-body">
+            <p class="eyebrow"></p>
+            <h3></h3>
+            <p class="summary"></p>
+            <div class="chips"></div>
+            <span class="text-link">Open case study</span>
+          </div>
+        </a>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "applicant_name": "Ama Mensah",
+    "experience_level": "beginner",
+    "automation_goal": "I need business automation.",
+    "expected": "Beginner -> Business"
+  },
+  {
+    "applicant_name": "Esi Boateng",
+    "experience_level": "beginner",
+    "automation_goal": "I need ministry volunteer automation.",
+    "expected": "Beginner -> Ministry"
+  },
+  {
+    "applicant_name": "Yaw Owusu",
+    "experience_level": "beginner",
+    "automation_goal": "I want personal productivity automation.",
+    "expected": "Beginner -> Personal"
+  },
+  {
+    "applicant_name": "Fallback Test",
+    "experience_level": "beginner",
+    "automation_goal": "community events",
+    "expected": "Beginner -> Fallback"
+  },
+  {
+    "applicant_name": "Kojo Asare",
+    "experience_level": "intermediate",
+    "automation_goal": "business process improvement",
+    "expected": "Review Path"
+  },
+  {
+    "applicant_name": "Blank Experience",
+    "experience_level": "",
+    "automation_goal": "business",
+    "expected": "Review Path; document whether this is intentional"
+  }
+]

@@ -1,0 +1,413 @@
+{
+  "name": "Class 7 - AI Intake Summarizer",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        100
+      ],
+      "id": "36a47bc4-82db-58a6-aac3-c30ccb95b354",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7b979be-b7ce-54ab-b760-fd1fcc5d61eb",
+              "name": "applicant_name",
+              "value": "Ama Mensah",
+              "type": "string"
+            },
+            {
+              "id": "018d7e68-7af7-52a6-993d-4b2522a85b49",
+              "name": "experience_level",
+              "value": "beginner",
+              "type": "string"
+            },
+            {
+              "id": "d1ff672d-b1e3-5757-895e-dd4f3221692d",
+              "name": "automation_goal",
+              "value": "I run a small catering business and want to automate customer inquiries, event requests, and follow-up messages.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -540,
+        100
+      ],
+      "id": "7841fccc-fd43-5c9b-b7e6-86575a3d2205",
+      "name": "Applicant Data"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an assistant helping an automation instructor review applications. Summarize the applicant in no more than 40 words and classify the goal into exactly one category: business, ministry, personal, or unclear. Do not invent information. Applicant name: {{ $json.applicant_name }}. Experience: {{ $json.experience_level }}. Goal: {{ $json.automation_goal }}.",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -220,
+        100
+      ],
+      "id": "0ffcf6e4-983d-5b1b-8341-5195d681dee4",
+      "name": "AI Intake Summarizer"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -250,
+        340
+      ],
+      "id": "c6cddf33-f005-5948-a813-f33e2b5e119d",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "name": "SELECT YOUR OPENROUTER TRAINING CREDENTIAL"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"summary\": {\n      \"type\": \"string\"\n    },\n    \"category\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"business\",\n        \"ministry\",\n        \"personal\",\n        \"unclear\"\n      ]\n    }\n  },\n  \"required\": [\n    \"summary\",\n    \"category\"\n  ],\n  \"additionalProperties\": false\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        20,
+        340
+      ],
+      "id": "8782a53a-692b-50a2-9e3d-2d74a81177f2",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d595e00d-a0ac-53e1-8041-25137577a63a",
+                    "leftValue": "={{ $json.output.category }}",
+                    "rightValue": "business",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Business"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "76dce65b-dcee-5b26-9789-d5b27b5a70c0",
+                    "leftValue": "={{ $json.output.category }}",
+                    "rightValue": "ministry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Ministry"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8e47aaf8-4b3b-59b4-b485-20cc60d9ef8d",
+                    "leftValue": "={{ $json.output.category }}",
+                    "rightValue": "personal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Personal"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Fallback"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        120,
+        100
+      ],
+      "id": "8e44412b-abb2-5f96-baf5-5b51b9974ee7",
+      "name": "Route by AI Category"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "299ed95a-4fc3-559f-a6ed-724eac83a230",
+              "name": "route_label",
+              "value": "business",
+              "type": "string"
+            },
+            {
+              "id": "ec2beb4a-3702-5f18-b7ba-19c76719dabe",
+              "name": "review_action",
+              "value": "Review as business automation interest",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        430,
+        -80
+      ],
+      "id": "4932661e-eab1-58b5-af0f-e0009262d7f5",
+      "name": "Business Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b587b36f-1679-595d-a10a-7beef5835915",
+              "name": "route_label",
+              "value": "ministry",
+              "type": "string"
+            },
+            {
+              "id": "36ba2611-075d-5a27-a436-eb6ea7fd21ec",
+              "name": "review_action",
+              "value": "Review as ministry automation interest",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        430,
+        40
+      ],
+      "id": "97dae96e-ae59-53fe-82e1-efcca9585681",
+      "name": "Ministry Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c7b52837-8a08-596c-b18c-ad7f016ea83f",
+              "name": "route_label",
+              "value": "personal",
+              "type": "string"
+            },
+            {
+              "id": "b4fca624-8875-5b08-8026-e123fa0537b6",
+              "name": "review_action",
+              "value": "Review as personal automation interest",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        430,
+        160
+      ],
+      "id": "862d738f-c99c-59b2-9354-a1ba51894858",
+      "name": "Personal Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cf09d207-8252-5e2b-8a97-e47f58d1008e",
+              "name": "route_label",
+              "value": "unclear",
+              "type": "string"
+            },
+            {
+              "id": "992ef40a-89d6-526e-b01a-3e060b3e88d7",
+              "name": "review_action",
+              "value": "Send to manual review",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        430,
+        280
+      ],
+      "id": "ff2850b2-630a-5f04-8f5f-4222f93efbe4",
+      "name": "Fallback / Unclear"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Applicant Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Applicant Data": {
+      "main": [
+        [
+          {
+            "node": "AI Intake Summarizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Intake Summarizer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Intake Summarizer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Intake Summarizer": {
+      "main": [
+        [
+          {
+            "node": "Route by AI Category",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by AI Category": {
+      "main": [
+        [
+          {
+            "node": "Business Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ministry Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Personal Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallback / Unclear",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3dafae3d-1b60-501c-820d-05c95680f53d",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "description": "Week 7 portfolio workflow: OpenRouter LLM + structured parser -> deterministic category Switch with fallback."
+}

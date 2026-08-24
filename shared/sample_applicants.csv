@@ -1,0 +1,6 @@
+applicant_name,email,experience_level,automation_goal,city,latitude,longitude
+Ama Mensah,ama.mensah@example.com,beginner,"I run a small catering business and want to automate customer inquiries, event requests, and follow-up messages.",Accra,5.56,-0.2
+Kojo Asare,kojo.asare@example.com,intermediate,I want to improve internal approval workflows for a growing professional services company.,Kumasi,6.6885,-1.6244
+Esi Boateng,esi.boateng@example.com,beginner,Our ministry collects volunteer interest forms and I want to reduce manual follow-up.,Takoradi,4.8845,-1.7554
+Yaw Owusu,yaw.owusu@example.com,advanced,I want personal automations for organizing reading notes and reminders.,Tamale,9.4034,-0.8424
+Fallback Test,fallback@example.com,,community events,Accra,5.56,-0.2
