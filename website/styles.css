@@ -713,6 +713,13 @@ img {
   background: rgba(255, 255, 255, 0.62);
 }
 
+.download-band p {
+  max-width: 760px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
 .gallery-section {
   padding-top: 58px;
 }

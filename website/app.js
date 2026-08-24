@@ -8,6 +8,16 @@ const data = await fetch("data/projects.json").then((response) => {
 
 const projects = data.projects;
 const homeSectionIds = new Set(["home", "projects", "capabilities", "evidence", "work-with-me"]);
+const githubRepoUrl = "https://github.com/TrainingJohnathan/n8n-foundations-beginner-portfolio";
+const githubProjectFolders = {
+  "week-01": "Class_01_Getting_Started_with_n8n",
+  "week-02": "Class_02_Triggers_and_Data",
+  "week-03": "Class_03_Connecting_Apps",
+  "week-04": "Class_04_Working_with_APIs",
+  "week-05": "Class_05_Logic_and_Branching",
+  "week-06": "Class_06_Error_Handling",
+  "week-07": "Class_07_AI_Powered_Automation"
+};
 
 window.addEventListener("hashchange", renderRoute);
 renderRoute();
@@ -231,8 +241,10 @@ function renderProject(project) {
 
       <section class="download-band">
         <h2>Workflow files</h2>
+        <p>Download the workflow export, or inspect the project folder on GitHub to review the README, test data, screenshots, and supporting files.</p>
         <div class="download-row">
           ${project.workflowDownloads.map((item) => `<a class="button primary" href="${item.path}" download>${escapeHtml(item.label)}</a>`).join("")}
+          <a class="button github-button" href="${githubFolderUrl(project)}" target="_blank" rel="noreferrer">View GitHub folder</a>
         </div>
       </section>
 
@@ -255,6 +267,11 @@ function renderProject(project) {
     </article>
   `;
   window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function githubFolderUrl(project) {
+  const folder = githubProjectFolders[project.id];
+  return folder ? `${githubRepoUrl}/tree/main/${folder}` : githubRepoUrl;
 }
 
 function createProjectCard(project) {
