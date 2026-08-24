@@ -366,12 +366,24 @@ function renderHome(targetId = "") {
     </section>
 
     <section class="case-index" id="case-studies">
-      <div class="section-heading">
-        <p class="eyebrow">Case studies</p>
-        <h2>Seven builds. Every one has a trail.</h2>
+      <div class="section-heading carousel-heading">
+        <div>
+          <p class="eyebrow">Case studies</p>
+          <h2>Seven builds. Every one has a trail.</h2>
+        </div>
+        <div class="carousel-controls" aria-label="Case study carousel controls">
+          <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous case study">&lt;</button>
+          <span class="carousel-count" data-carousel-count aria-live="polite">1 / ${projects.length}</span>
+          <button class="carousel-button" type="button" data-carousel-next aria-label="Next case study">&gt;</button>
+        </div>
       </div>
-      <div class="case-grid">
-        ${projects.map(caseCard).join("")}
+      <div class="case-carousel-shell">
+        <div class="case-orbit" data-case-orbit tabindex="0" aria-label="Seven case studies revolving carousel">
+          ${projects.map(caseCard).join("")}
+        </div>
+        <div class="case-track-line" aria-hidden="true">
+          ${projects.map((project, index) => `<span class="${index === 0 ? "active" : ""}" data-carousel-dot>${String(project.week).padStart(2, "0")}</span>`).join("")}
+        </div>
       </div>
     </section>
 
@@ -401,6 +413,8 @@ function renderHome(targetId = "") {
       </div>
     </section>
   `;
+
+  initCaseCarousel();
 
   if (targetId && document.getElementById(targetId)) {
     requestAnimationFrame(() => document.getElementById(targetId).scrollIntoView({ block: "start" }));
@@ -493,6 +507,51 @@ function caseCard(project) {
       </a>
     </article>
   `;
+}
+
+function initCaseCarousel() {
+  const orbit = document.querySelector("[data-case-orbit]");
+  const prev = document.querySelector("[data-carousel-prev]");
+  const next = document.querySelector("[data-carousel-next]");
+  const count = document.querySelector("[data-carousel-count]");
+  const dots = [...document.querySelectorAll("[data-carousel-dot]")];
+  const cards = [...document.querySelectorAll(".case-card")];
+  let activeIndex = 0;
+  let touchStartX = 0;
+
+  if (!orbit || !prev || !next || !count || cards.length === 0) return;
+
+  const update = () => {
+    count.textContent = `${activeIndex + 1} / ${cards.length}`;
+    cards.forEach((card, index) => {
+      const offset = ((index - activeIndex + cards.length) % cards.length);
+      const slot = offset === 0 ? "active" : offset === 1 ? "next" : offset === 2 ? "far-next" : offset === cards.length - 1 ? "prev" : offset === cards.length - 2 ? "far-prev" : "hidden";
+      card.dataset.slot = slot;
+      card.setAttribute("aria-hidden", slot === "hidden" ? "true" : "false");
+      card.querySelector("a").tabIndex = slot === "active" ? 0 : -1;
+    });
+    dots.forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === activeIndex));
+  };
+
+  const move = (direction) => {
+    activeIndex = (activeIndex + direction + cards.length) % cards.length;
+    update();
+  };
+
+  prev.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  orbit.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") move(-1);
+    if (event.key === "ArrowRight") move(1);
+  });
+  orbit.addEventListener("pointerdown", (event) => {
+    touchStartX = event.clientX;
+  });
+  orbit.addEventListener("pointerup", (event) => {
+    const delta = event.clientX - touchStartX;
+    if (Math.abs(delta) > 40) move(delta > 0 ? -1 : 1);
+  });
+  update();
 }
 
 function answerBand(title, headline, body, image, alt) {
