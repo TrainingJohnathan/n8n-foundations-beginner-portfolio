@@ -19,7 +19,7 @@ const projects = [
     status: "Complete",
     hero: "assets/projects/week-01/screenshots/01_full_workflow_canvas.png",
     subtitle: "A first clean workflow: create structured learner data, inspect each step, and return a confirmation message.",
-    kofiAngle: "In mathematics class, an answer needs working, not just a final number. This first build is small, but it proves the same habit: define the record, follow the steps, and confirm the result.",
+    kofiAngle: "In delivery work, a job is not done until the handoff is confirmed. This first build is small, but it proves that same habit: make the record, pass it through the route, confirm the result.",
     problem: "Manual profile notes are easy to format differently every time. Even a tiny workflow needs a clear output so someone can trust that the run completed.",
     build: [
       "Started with a Manual Trigger so the workflow could be tested safely.",
@@ -52,7 +52,7 @@ const projects = [
     status: "Complete",
     hero: "assets/projects/week-02/screenshots/04_normalized_fields_output.png",
     subtitle: "A form workflow that turns raw submission labels into cleaner fields and a readable intake summary.",
-    kofiAngle: "Student records, assessment notes, and ICT lab forms get messy quickly when every person writes them differently. I treated form data like a math problem: clean the variables first, then use them with confidence.",
+    kofiAngle: "A delivery address has to be normalized before it can be routed. I treated form data the same way: clean the fields first, then move the request forward.",
     problem: "Raw form labels are awkward to reuse, and reviewers waste time reading submissions in the shape the form happened to send them.",
     build: [
       "Captured fictional training submissions through an n8n Form Trigger.",
@@ -88,7 +88,7 @@ const projects = [
     status: "Complete with privacy note",
     hero: "assets/projects/week-03/screenshots/01_full_workflow_canvas.png",
     subtitle: "An intake workflow that sends cleaned records to Google Sheets and verifies the destination mapping.",
-    kofiAngle: "A class register only helps when the record reaches the shared place where other people can use it. This workflow shows the same idea for intake data: clean it, then log it where the team works.",
+    kofiAngle: "A delivery scan is useful because it updates a shared system, not just the driver's phone. This workflow does the same thing for intake records.",
     problem: "Teams often copy form submissions into spreadsheets by hand. That creates delays, typos, and no clear proof that the shared tracker was updated.",
     build: [
       "Mapped normalized intake fields to a Google Sheets row.",
@@ -121,7 +121,7 @@ const projects = [
     status: "Complete",
     hero: "assets/projects/week-04/screenshots/04_final_weather_summary_output.png",
     subtitle: "A public API workflow that calls Open-Meteo, reads nested JSON, and creates a clean weather result.",
-    kofiAngle: "Teaching ICT means showing students that useful answers often come from outside systems. This project shows I can call a public API, inspect the response, and turn raw data into a cleaner result.",
+    kofiAngle: "Last-mile delivery depends on outside signals: distance, weather, timing, road conditions. This project shows I can pull outside data into a workflow instead of staying inside app nodes only.",
     problem: "Useful context often lives behind APIs. Raw API responses are too noisy for an operations workflow unless the useful fields are extracted.",
     build: [
       "Created sample applicant and city fields.",
@@ -158,7 +158,7 @@ const projects = [
     status: "Complete",
     hero: "assets/projects/week-05/screenshots/01_full_workflow_canvas.png",
     subtitle: "A rule-based routing workflow with IF paths, Switch routes, fallback behavior, and merged output.",
-    kofiAngle: "This is the project that feels most like marking work with clear rules. Every submission needs a path, unclear answers need a review lane, and the final status has to explain the decision.",
+    kofiAngle: "This is the project that feels most like dispatch. Every request needs a route, unclear requests need a holding lane, and the final status has to be easy to read.",
     problem: "Incoming requests get delayed when every item needs manual sorting. Worse, unclear submissions can disappear if there is no fallback route.",
     build: [
       "Used an IF node to separate beginners from non-beginners.",
@@ -239,7 +239,7 @@ const projects = [
     status: "Complete with repeat-test recommendation",
     hero: "assets/projects/week-07/screenshots/04_structured_json_output_ministry.png",
     subtitle: "An AI-assisted intake workflow that returns structured JSON and routes results through deterministic n8n logic.",
-    kofiAngle: "AI can summarize a messy answer, but a teacher still needs to see how the conclusion was reached. This workflow uses AI for the first read, then keeps the final route visible in n8n.",
+    kofiAngle: "DJ sets and dispatch boards both depend on reading the room quickly, then making a clear next move. This workflow uses AI for the first read, but keeps the final route visible.",
     problem: "Long free-text submissions take time to interpret. AI can help, but only if the output is structured and the final decision is inspectable.",
     build: [
       "Sent only the needed fictional training fields to the AI chain.",
@@ -295,11 +295,11 @@ function renderHome(targetId = "") {
     <section class="hero" id="route-board">
       <div class="hero-copy">
         <p class="eyebrow">Kofi Addo / n8n automation evidence</p>
-        <h1><span class="sr-only">Show the work behind the workflow.</span><span aria-hidden="true">Show the <span class="word-cycle"><span>work</span><span>logic</span><span>record</span><span>proof</span></span> behind the workflow.</span></h1>
+        <h1><span class="sr-only">Where did the workflow go?</span><span aria-hidden="true">Where did the <span class="word-cycle"><span>workflow</span><span>record</span><span>route</span><span>proof</span></span> go?</span></h1>
         <div class="beat-line" aria-hidden="true">
-          <span>problem</span><i></i><span>logic</span><i></i><span>proof</span><i></i><span>fix</span>
+          <span>record</span><i></i><span>route</span><i></i><span>proof</span><i></i><span>fix</span>
         </div>
-        <p class="lede">I teach SHS mathematics and elective ICT at a private school in Accra. I build automations the same way I teach problem solving: define the variables, show the steps, test the answer, and leave proof that someone else can inspect.</p>
+        <p class="lede">I build automations like I read a delivery route or a DJ set: what came in, where it moved, where it got stuck, and what proof is left after the run. This portfolio is not a screenshot dump. It is seven n8n case studies with exports, test evidence, limits, and next fixes.</p>
         <div class="hero-actions">
           <a class="button primary" href="#case-studies">Trace the builds</a>
           <a class="button" href="${repoUrl}" target="_blank" rel="noreferrer">GitHub evidence repo</a>
@@ -340,7 +340,7 @@ function renderHome(targetId = "") {
         </div>
         <div class="kofi-chip">
           <img src="assets/profile/kofi-addo-portrait.png" alt="Portrait of Kofi Addo">
-          <p><strong>Kofi Addo</strong><span>Private-school SHS mathematics and elective ICT teacher in Accra, building education-tech tools and clean data workflows after hours.</span></p>
+          <p><strong>Kofi Addo</strong><span>Last-mile delivery by day. Weekend DJ. Automation builder learning to make data movement visible.</span></p>
         </div>
       </div>
     </section>
@@ -355,14 +355,14 @@ function renderHome(targetId = "") {
     <section class="straight-answer">
       <p class="eyebrow">Give it to me straight</p>
       <h2>Can Kofi actually build?</h2>
-      <p>Open a case study. You will see the problem, the logic through n8n, the evidence screenshots, the workflow export, the limitation, and the next fix. Same training source as Ama's portfolio. Different builder. Different story.</p>
+      <p>Open a case study. You will see the problem, the route through n8n, the evidence screenshots, the workflow export, the limitation, and the next fix. Same training source as Ama's portfolio. Different builder. Different story.</p>
     </section>
 
     <section class="answer-bands" aria-label="Portfolio proof themes">
-      ${answerBand("When records are messy", "He cleans the variables before using them.", "The intake projects show form payloads, normalized fields, spreadsheet mapping, and reusable workflow exports.", "assets/projects/week-02/screenshots/04_normalized_fields_output.png", "Normalized intake output")}
-      ${answerBand("When the logic branches", "He tests the cases, including the awkward ones.", "The routing workflow proves IF paths, Switch routes, fallback behavior, blank input review, and final merged output.", "assets/projects/week-05/screenshots/08_final_merged_output.png", "Final merged routing output")}
-      ${answerBand("When the answer fails", "He keeps the error visible enough to learn from.", "The reliability case study shows retry setup, an attached error handler, redacted proof, and the remaining evidence gap.", "assets/projects/week-06/screenshots/04_error_handler_stop_and_error_output_redacted.png", "Redacted handler output")}
-      ${answerBand("When AI interprets text", "He makes the result structured and checkable.", "The AI classifier uses structured JSON and deterministic Switch routing so the final category is not a mystery.", "assets/projects/week-07/screenshots/04_structured_json_output_ministry.png", "Structured AI output")}
+      ${answerBand("When data comes in", "He cleans the record before routing it.", "The intake projects show form payloads, normalized fields, spreadsheet mapping, and reusable workflow exports.", "assets/projects/week-02/screenshots/04_normalized_fields_output.png", "Normalized intake output")}
+      ${answerBand("When the route splits", "He tests the lanes, including the weird ones.", "The routing workflow proves IF paths, Switch routes, fallback behavior, blank input review, and final merged output.", "assets/projects/week-05/screenshots/08_final_merged_output.png", "Final merged routing output")}
+      ${answerBand("When the handoff fails", "He does not hide the broken path.", "The reliability case study shows retry setup, an attached error handler, redacted proof, and the remaining evidence gap.", "assets/projects/week-06/screenshots/04_error_handler_stop_and_error_output_redacted.png", "Redacted handler output")}
+      ${answerBand("When AI reads the room", "He lets AI summarize, then n8n makes the route inspectable.", "The AI classifier uses structured JSON and deterministic Switch routing so the final category is not a mystery.", "assets/projects/week-07/screenshots/04_structured_json_output_ministry.png", "Structured AI output")}
     </section>
 
     <section class="case-index" id="case-studies">
@@ -393,8 +393,8 @@ function renderHome(targetId = "") {
         <h2>What Kofi checks before calling a workflow done.</h2>
       </div>
       <div class="system-track">
-        ${systemStep("01", "Problem", "What needs to be cleaned, calculated, routed, or explained.")}
-        ${systemStep("02", "Logic", "Which steps the workflow takes and why those steps make sense.")}
+        ${systemStep("01", "Signal", "What started the workflow and what data arrived.")}
+        ${systemStep("02", "Route", "Which path the record took and why that route was chosen.")}
         ${systemStep("03", "Proof", "Screenshots, outputs, branch checks, and downloadable JSON.")}
         ${systemStep("04", "Fix", "The limitation or next improvement before production use.")}
       </div>
@@ -405,7 +405,7 @@ function renderHome(targetId = "") {
       <div>
         <p class="eyebrow">Contact</p>
         <h2>Kofi Addo</h2>
-        <p>Private-school SHS mathematics and elective ICT teacher in Accra, building automation and junior developer skills after hours. I like workflows that make messy records clean, logic visible, and results easy for another person to check.</p>
+        <p>Last-mile delivery worker, weekend DJ, and junior automation builder. I like workflows that make movement visible: what came in, where it went, what changed the route, and what proof remains after the run.</p>
         <div class="hero-actions">
           <a class="button primary" href="mailto:kofi.addo@example.com">Contact Kofi</a>
           <a class="button" href="#case-studies">Review case studies</a>
