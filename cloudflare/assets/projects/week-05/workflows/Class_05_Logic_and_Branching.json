@@ -1,0 +1,525 @@
+{
+  "name": "Class 5 - Application Routing Flow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        160
+      ],
+      "id": "b8ca0d88-7a2e-55de-9513-201b5eba23a0",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "33367e84-20db-53d2-9b7f-4de52db4bd17",
+              "name": "applicant_name",
+              "value": "Ama Mensah",
+              "type": "string"
+            },
+            {
+              "id": "b3946dac-44c5-5c5a-94ec-eade303ba1b6",
+              "name": "email",
+              "value": "ama.mensah@example.com",
+              "type": "string"
+            },
+            {
+              "id": "35104f47-e85a-5f53-bebe-9c4453a969fe",
+              "name": "experience_level",
+              "value": "beginner",
+              "type": "string"
+            },
+            {
+              "id": "ea690d3e-dfd1-5698-9206-82b101205fa5",
+              "name": "automation_goal",
+              "value": "I want automation for my business customer inquiries.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -520,
+        160
+      ],
+      "id": "d55e85f4-5d0f-51a0-a35f-1bde4cc61f36",
+      "name": "Applicant Data"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e56535d2-f58d-59de-a62c-7f8bf4649da7",
+              "leftValue": "={{ $json.experience_level }}",
+              "rightValue": "beginner",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -240,
+        160
+      ],
+      "id": "7aa4db01-1afa-5aff-9e68-43f5111d8bde",
+      "name": "Is Beginner?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b91a54e9-160e-5314-a6b1-06a35a3ccacd",
+              "name": "message",
+              "value": "Send beginner cohort information.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        40,
+        0
+      ],
+      "id": "37f6af3a-a036-5b15-ad80-160be08d03e6",
+      "name": "Beginner Path"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "efa310a4-2e90-5493-bb69-3ffaf532dbbb",
+              "name": "message",
+              "value": "Send assessment or manual review instructions.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        40,
+        340
+      ],
+      "id": "6ea9f4aa-1e21-51a8-857b-495fceb9f064",
+      "name": "Review Path"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "fdaacf97-7aa1-5081-b783-6a520540d338",
+                    "leftValue": "={{ $('Applicant Data').item.json.automation_goal }}",
+                    "rightValue": "business",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Business"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "db8f4b5f-f4a1-504e-a1e7-a3d5fa94d22b",
+                    "leftValue": "={{ $('Applicant Data').item.json.automation_goal }}",
+                    "rightValue": "ministry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Ministry"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e170c1fb-3369-560c-b0c6-47282c777c9f",
+                    "leftValue": "={{ $('Applicant Data').item.json.automation_goal }}",
+                    "rightValue": "personal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Personal"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Fallback"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        320,
+        0
+      ],
+      "id": "17799f97-981d-5155-a3ba-4bf29b5744bc",
+      "name": "Route by Goal"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc16302e-8822-559e-86ff-67ae1474587f",
+              "name": "route_label",
+              "value": "business",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        620,
+        -160
+      ],
+      "id": "023ffcad-3ce5-5418-8c91-5b0b64bafcad",
+      "name": "Business Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d10e6c00-e55c-5d1a-b817-6ce49ea2a0ea",
+              "name": "route_label",
+              "value": "ministry",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        620,
+        -40
+      ],
+      "id": "d19c3795-1074-5202-9d3b-97c0082fe0d1",
+      "name": "Ministry Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "03a9f4d0-ea3b-56cc-92db-6df5c0db23ac",
+              "name": "route_label",
+              "value": "personal",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        620,
+        80
+      ],
+      "id": "534dcd28-685f-5e89-a457-62df14fea532",
+      "name": "Personal Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8ab6d096-f47b-57d5-9964-f1aff4b3e476",
+              "name": "route_label",
+              "value": "fallback_review",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        620,
+        200
+      ],
+      "id": "a5a6407b-79b0-5976-9311-74781acfa2eb",
+      "name": "Fallback Route"
+    },
+    {
+      "parameters": {
+        "numberInputs": 5
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        900,
+        120
+      ],
+      "id": "bcbb2f6f-2240-5512-80d2-a09af951b1a9",
+      "name": "Merge Routes"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0b00349d-0b60-5548-860a-a0ff155f7f00",
+              "name": "final_status",
+              "value": "={{ $json.route_label || 'review' }}",
+              "type": "string"
+            },
+            {
+              "id": "dfa17240-8b56-5cb3-a955-21e4102d7048",
+              "name": "final_message",
+              "value": "={{ $json.message || 'Route selected: ' + $json.route_label }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1160,
+        120
+      ],
+      "id": "faa96159-d598-51cb-802a-7b3bcd1ac914",
+      "name": "Final Output"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Applicant Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Applicant Data": {
+      "main": [
+        [
+          {
+            "node": "Is Beginner?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Beginner?": {
+      "main": [
+        [
+          {
+            "node": "Beginner Path",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review Path",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Beginner Path": {
+      "main": [
+        [
+          {
+            "node": "Route by Goal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Path": {
+      "main": [
+        [
+          {
+            "node": "Merge Routes",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Route by Goal": {
+      "main": [
+        [
+          {
+            "node": "Business Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ministry Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Personal Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallback Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Route": {
+      "main": [
+        [
+          {
+            "node": "Merge Routes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ministry Route": {
+      "main": [
+        [
+          {
+            "node": "Merge Routes",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Personal Route": {
+      "main": [
+        [
+          {
+            "node": "Merge Routes",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Fallback Route": {
+      "main": [
+        [
+          {
+            "node": "Merge Routes",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge Routes": {
+      "main": [
+        [
+          {
+            "node": "Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "506db148-d275-52ed-8596-d42c1f52e678",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "description": "Week 5 portfolio workflow: IF beginner routing -> Switch by goal -> fallback -> Merge -> final output."
+}

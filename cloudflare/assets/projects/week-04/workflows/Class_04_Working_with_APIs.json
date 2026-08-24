@@ -1,0 +1,169 @@
+{
+  "name": "Class 4 - External Data Lookup Flow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        0
+      ],
+      "id": "084de422-c959-5c17-bd0b-2d9c747cb6b1",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01e233d5-7bef-5aca-8632-68cd21c1e3f5",
+              "name": "applicant_name",
+              "value": "Ama Mensah",
+              "type": "string"
+            },
+            {
+              "id": "8b04acd8-1fa8-5a66-8e80-ab69fe0b535f",
+              "name": "city",
+              "value": "Accra",
+              "type": "string"
+            },
+            {
+              "id": "8b7d0d33-82a3-51de-8681-1eb95307dbb0",
+              "name": "latitude",
+              "value": 5.56,
+              "type": "number"
+            },
+            {
+              "id": "3432abe6-c8ff-5f68-b5b3-90bd12d1af71",
+              "name": "longitude",
+              "value": -0.2,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -460,
+        0
+      ],
+      "id": "629cb7dd-7958-5407-ad73-f8787d78385c",
+      "name": "Sample Applicant & City"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "latitude",
+              "value": "={{ $json.latitude }}"
+            },
+            {
+              "name": "longitude",
+              "value": "={{ $json.longitude }}"
+            },
+            {
+              "name": "current_weather",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -120,
+        0
+      ],
+      "id": "e3a6f822-b98b-5a4d-badc-29993c217757",
+      "name": "Get Weather"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54107a2f-b004-5433-bd57-348d1e1303a9",
+              "name": "temperature_c",
+              "value": "={{ $json.current_weather.temperature }}",
+              "type": "number"
+            },
+            {
+              "id": "df57403b-8072-55d5-9ee5-826b066c6595",
+              "name": "windspeed",
+              "value": "={{ $json.current_weather.windspeed }}",
+              "type": "number"
+            },
+            {
+              "id": "86ba6ef3-ba75-5a1d-80dd-b5553ec1d9bb",
+              "name": "summary",
+              "value": "={{ $('Sample Applicant & City').item.json.applicant_name }} is in {{ $('Sample Applicant & City').item.json.city }}, where it is {{ $json.current_weather.temperature }} degrees.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "f1f76cf2-6bfd-597f-9490-d5d9fdd6bace",
+      "name": "Prepare Result"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Sample Applicant & City",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Applicant & City": {
+      "main": [
+        [
+          {
+            "node": "Get Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weather": {
+      "main": [
+        [
+          {
+            "node": "Prepare Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "af129fb1-05ce-515a-942f-543b2d36a979",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "description": "Week 4 portfolio workflow: HTTP GET to Open-Meteo -> inspect nested JSON -> extract weather -> summary."
+}
